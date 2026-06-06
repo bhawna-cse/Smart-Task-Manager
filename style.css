@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Ekdum light aur soft blue-pink base gradient */
+    background: linear-gradient(135deg, #e0f9f6 0%, #fae8ff 100%);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Slider Container */
+.bg-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Individual Background Images */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0; 
+    transition: opacity 2s ease-in-out; 
+}
+
+/* Slide active hone par bilkul halka watermark look (0.10 scale) */
+.slide.active {
+    opacity: 0.30; 
+}
+
+/* Glassmorphic App Card Container */
+.app-container {
+    /* White color ko 0.45 se hata kar 0.25 kiya taaki photo andar jhalak sake */
+    background: rgba(255, 255, 255, 0.25); 
+    
+    /* Blur ko 20px se badha kar 25px kiya premium frost glass effect ke liye */
+    backdrop-filter: blur(25px); 
+    -webkit-backdrop-filter: blur(25px);
+    
+    /* Baki sab aapka purana layout same rahega */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    width: 95%;
+    max-width: 540px;
+    max-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+
+h2 {
+    color: #4a5568;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#taskInput {
+    width: 100%;
+    padding: 12px 5px;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: transparent;
+    font-size: 16px;
+    outline: none;
+    color: #2c3e50;
+}
+
+#taskInput::placeholder {
+    color: #a0aec0;
+}
+
+.time-picker-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 5px 0;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.time-box label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.time-box input {
+    text-align: center;
+    padding: 8px;
+    font-size: 14px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #2c3e50;
+}
+
+button {
+    background: #5e5ce6;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-top: 5px;
+}
+
+button:hover { 
+    background: #4b49c7; 
+}
+
+ul {
+    list-style: none;
+    overflow-y: auto;
+    padding-right: 5px;
+    margin-top: 10px;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.55);
+    padding: 12px 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #2c3e50;
+}
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.task-time {
+    font-size: 12px;
+    color: #e67e22;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+.task-time.expired {
+    color: #ff4757;
+    animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.4; }
+}
+
+.action-btns button {
+    margin-top: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.edit-btn { background: #ffb300; margin-right: 5px; }
+.delete-btn { background: #ff4757; }
+
+footer {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: #718096;
+    font-weight: 500;
+    z-index: 10;
+}
